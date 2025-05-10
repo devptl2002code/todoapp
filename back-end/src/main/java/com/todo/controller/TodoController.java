@@ -1,10 +1,15 @@
 package com.todo.controller;
 
+import com.mongodb.client.result.DeleteResult;
+import com.mongodb.client.result.UpdateResult;
+import com.mongodb.internal.bulk.UpdateRequest;
 import com.todo.modal.Todo;
+import com.todo.utils.NanoIdUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
@@ -51,9 +56,7 @@ public class TodoController {
                            @RequestParam String desc){
 
         Todo td = new Todo();
-        UUID uniquqKey = UUID.randomUUID();
-
-        td.setTodoid(uniquqKey);
+        td.setTodoid(NanoIdUtils.randomNanoId(8));
         td.setUid(1L);
         td.setUsername("admin");
         td.setTitle(title);
@@ -64,6 +67,37 @@ public class TodoController {
 
         mongo.save(td);
         return "Todo saved successfully with title of " + title;
+    }
+
+    @PostMapping("/edit/info")
+    @ResponseBody
+    public long editTodo(@RequestParam String title,
+                           @RequestParam String description,
+                           @RequestParam String todoid,
+                           @RequestParam boolean iscompleted){
+
+        Criteria criteria = Criteria.where("todoid").is(todoid);
+        Todo td = mongo.findOne(Query.query(criteria), Todo.class);
+        if (td == null){
+            return 0;
+        }
+
+        Update update = new Update();
+        update.set("title", title);
+        update.set("description", description);
+        update.set("completed", iscompleted);
+        update.set("updatedAt", new Date());
+
+        UpdateResult ur = mongo.updateFirst(Query.query(criteria),update, Todo.class);
+        return ur.getModifiedCount();
+    }
+
+    @GetMapping("/delete/info")
+    @ResponseBody
+    public long deleteInfo(@RequestParam String todoid){
+        Criteria criteria= Criteria.where("todoid").is(todoid);
+        DeleteResult dr = mongo.remove(Query.query(criteria), Todo.class);
+        return dr.getDeletedCount();
     }
 
 }

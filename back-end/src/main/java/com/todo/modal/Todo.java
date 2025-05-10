@@ -18,7 +18,7 @@ public class Todo {
 
     @Getter
     @Setter
-    private UUID todoid;
+    private String todoid;
 
     @Getter
     @Setter
