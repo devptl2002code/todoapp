@@ -62,6 +62,12 @@ export default function TodoTable() {
   return (
     <div className="p-5 max-w-4xl mx-auto">
       {/* <h2 className="text-2xl font-semibold mb-4">TODO List</h2> */}
+      <button
+        onClick={fetchTodos}
+        className="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600"
+      >
+        Refresh
+      </button>
       <div className="overflow-x-auto">
         <table className="w-full border border-gray-300">
           <thead className="bg-gray-200 dark:bg-gray-900">
