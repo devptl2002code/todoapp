@@ -32,36 +32,37 @@ export default function AddToDo() {
   };
 
   return (
-    <div style={{ padding: "20px", maxWidth: "500px", margin: "auto" }}>
-      <h2>Add New TODO</h2>
+    <div className="p-5 max-w-md mx-auto">
+      <h2 className="text-2xl font-semibold mb-4">Add New TODO</h2>
       <form onSubmit={handleSubmit}>
-        <div>
-          <label>Title: </label>
-          <br />
+        <div className="mb-4">
+          <label className="block mb-1 font-medium">Title:</label>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
-            style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
+            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
-        <div>
-          <label>Description: </label>
-          <br />
+        <div className="mb-4">
+          <label className="block mb-1 font-medium">Description:</label>
           <textarea
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
             required
             rows={4}
-            style={{ width: "100%", padding: "8px" }}
+            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           ></textarea>
         </div>
-        <button type="submit" style={{ marginTop: "10px" }}>
+        <button
+          type="submit"
+          className="mt-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+        >
           Add TODO
         </button>
       </form>
-      {message && <p style={{ marginTop: "15px" }}>{message}</p>}
+      {message && <p className="mt-4 text-green-600 font-medium">{message}</p>}
     </div>
   );
 }

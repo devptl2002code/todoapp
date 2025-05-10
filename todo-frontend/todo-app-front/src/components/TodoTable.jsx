@@ -60,85 +60,107 @@ export default function TodoTable() {
   };
 
   return (
-    <div style={{ padding: "20px", maxWidth: "800px", margin: "auto" }}>
-      <h2>TODO List</h2>
-      <table border="1" width="100%" cellPadding="8">
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Description</th>
-            <th>Completed</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {todos.map((todo) => (
-            <tr key={todo.todoid}>
-              <td>
-                {editTodoId === todo.todoid ? (
-                  <input
-                    value={form.title}
-                    onChange={(e) =>
-                      setForm({ ...form, title: e.target.value })
-                    }
-                  />
-                ) : (
-                  todo.title
-                )}
-              </td>
-              <td>
-                {editTodoId === todo.todoid ? (
-                  <input
-                    value={form.description}
-                    onChange={(e) =>
-                      setForm({ ...form, description: e.target.value })
-                    }
-                  />
-                ) : (
-                  todo.description
-                )}
-              </td>
-              <td>
-                {editTodoId === todo.todoid ? (
-                  <input
-                    type="checkbox"
-                    checked={form.iscompleted}
-                    onChange={(e) =>
-                      setForm({ ...form, iscompleted: e.target.checked })
-                    }
-                  />
-                ) : todo.completed ? (
-                  "Yes"
-                ) : (
-                  "No"
-                )}
-              </td>
-              <td>
-                {editTodoId === todo.todoid ? (
-                  <>
-                    <button onClick={handleUpdate}>Save</button>
-                    <button onClick={() => setEditTodoId(null)}>Cancel</button>
-                  </>
-                ) : (
-                  <>
-                    <button onClick={() => handleEditClick(todo)}>Edit</button>
-                    <button onClick={() => handleDelete(todo.todoid)}>
-                      Delete
-                    </button>
-                  </>
-                )}
-              </td>
-            </tr>
-          ))}
-          {todos.length === 0 && (
+    <div className="p-5 max-w-4xl mx-auto">
+      <h2 className="text-2xl font-semibold mb-4">TODO List</h2>
+      <div className="overflow-x-auto">
+        <table className="w-full border border-gray-300">
+          <thead className="bg-gray-200">
             <tr>
-              <td colSpan="4" align="center">
-                No TODOs found.
-              </td>
+              <th className="border p-2 text-left">Title</th>
+              <th className="border p-2 text-left">Description</th>
+              <th className="border p-2 text-left">Completed</th>
+              <th className="border p-2 text-left">Actions</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {todos.map((todo) => (
+              <tr key={todo.todoid} className="border-t">
+                <td className="border p-2">
+                  {editTodoId === todo.todoid ? (
+                    <input
+                      className="w-full p-1 border rounded"
+                      value={form.title}
+                      onChange={(e) =>
+                        setForm({ ...form, title: e.target.value })
+                      }
+                    />
+                  ) : (
+                    todo.title
+                  )}
+                </td>
+                <td className="border p-2">
+                  {editTodoId === todo.todoid ? (
+                    <input
+                      className="w-full p-1 border rounded"
+                      value={form.description}
+                      onChange={(e) =>
+                        setForm({ ...form, description: e.target.value })
+                      }
+                    />
+                  ) : (
+                    todo.description
+                  )}
+                </td>
+                <td className="border p-2">
+                  {editTodoId === todo.todoid ? (
+                    <input
+                      type="checkbox"
+                      checked={form.iscompleted}
+                      onChange={(e) =>
+                        setForm({ ...form, iscompleted: e.target.checked })
+                      }
+                    />
+                  ) : todo.completed ? (
+                    "Yes"
+                  ) : (
+                    "No"
+                  )}
+                </td>
+                <td className="border p-2 space-x-2">
+                  {editTodoId === todo.todoid ? (
+                    <>
+                      <button
+                        onClick={handleUpdate}
+                        className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+                      >
+                        Save
+                      </button>
+                      <button
+                        onClick={() => setEditTodoId(null)}
+                        className="bg-gray-400 text-white px-3 py-1 rounded hover:bg-gray-500"
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        onClick={() => handleEditClick(todo)}
+                        className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => handleDelete(todo.todoid)}
+                        className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                      >
+                        Delete
+                      </button>
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+            {todos.length === 0 && (
+              <tr>
+                <td colSpan="4" className="text-center p-4 text-gray-500">
+                  No TODOs found.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
