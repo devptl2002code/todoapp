@@ -1,24 +1,28 @@
 import AddToDo from "./components/AddToDo";
+import ThemeToggle from "./components/ThemeToggle";
 import TodoTable from "./components/TodoTable";
 
 function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-r from-indigo-100 via-purple-100 to-blue-100 py-10 px-4">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-5xl font-extrabold text-center text-indigo-800 mb-12 drop-shadow-md">
-          React TODO App
-        </h1>
+    <div className="min-h-screen bg-gradient-to-r from-blue-300 to-green-200 dark:from-gray-800 dark:to-gray-500 p-8 transition-colors duration-300">
+      <div className="max-w-8xl mx-auto">
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-4xl font-bold text-purple-800 dark:text-purple-300">
+            React TODO App
+          </h1>
+          <ThemeToggle />
+        </div>
 
-        <div className="flex flex-col md:flex-row gap-8">
-          <div className="bg-white rounded-2xl shadow-lg p-8 w-full md:w-1/3">
-            <h2 className="text-2xl font-semibold text-indigo-700 mb-4 border-b pb-2">
+        <div className="flex flex-col lg:flex-row gap-10">
+          <div className="bg-white dark:bg-gray-900 text-black dark:text-white rounded-2xl shadow-lg p-8 transition-transform hover:scale-[1.02] md:w-1/4">
+            <h2 className="text-2xl font-semibold text-indigo-700 dark:text-indigo-300 mb-4 border-b border-indigo-300 pb-2">
               Add New Task
             </h2>
             <AddToDo />
           </div>
 
-          <div className="bg-white rounded-2xl shadow-lg p-8 w-full md:w-2/3">
-            <h2 className="text-2xl font-semibold text-indigo-700 mb-4 border-b pb-2">
+          <div className="bg-white dark:bg-gray-900 text-black dark:text-white rounded-2xl shadow-lg p-8 transition-transform hover:scale-[1.02] md:w-3/4">
+            <h2 className="text-2xl font-semibold text-indigo-700 dark:text-indigo-300 mb-4 border-b border-indigo-300 pb-2">
               Task List
             </h2>
             <TodoTable />

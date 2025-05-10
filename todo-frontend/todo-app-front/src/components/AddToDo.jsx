@@ -33,7 +33,7 @@ export default function AddToDo() {
 
   return (
     <div className="p-5 max-w-md mx-auto">
-      <h2 className="text-2xl font-semibold mb-4">Add New TODO</h2>
+      {/* <h2 className="text-2xl font-semibold mb-4">Add New TODO</h2> */}
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
           <label className="block mb-1 font-medium">Title:</label>
@@ -42,7 +42,7 @@ export default function AddToDo() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-900"
           />
         </div>
         <div className="mb-4">
@@ -52,7 +52,7 @@ export default function AddToDo() {
             onChange={(e) => setDesc(e.target.value)}
             required
             rows={4}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-900"
           ></textarea>
         </div>
         <button

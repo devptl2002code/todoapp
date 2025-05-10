@@ -61,10 +61,10 @@ export default function TodoTable() {
 
   return (
     <div className="p-5 max-w-4xl mx-auto">
-      <h2 className="text-2xl font-semibold mb-4">TODO List</h2>
+      {/* <h2 className="text-2xl font-semibold mb-4">TODO List</h2> */}
       <div className="overflow-x-auto">
         <table className="w-full border border-gray-300">
-          <thead className="bg-gray-200">
+          <thead className="bg-gray-200 dark:bg-gray-900">
             <tr>
               <th className="border p-2 text-left">Title</th>
               <th className="border p-2 text-left">Description</th>
@@ -78,7 +78,7 @@ export default function TodoTable() {
                 <td className="border p-2">
                   {editTodoId === todo.todoid ? (
                     <input
-                      className="w-full p-1 border rounded"
+                      className="w-full p-1 border rounded dark:bg-gray-900"
                       value={form.title}
                       onChange={(e) =>
                         setForm({ ...form, title: e.target.value })
@@ -91,7 +91,7 @@ export default function TodoTable() {
                 <td className="border p-2">
                   {editTodoId === todo.todoid ? (
                     <input
-                      className="w-full p-1 border rounded"
+                      className="w-full p-1 border rounded dark:bg-gray-900"
                       value={form.description}
                       onChange={(e) =>
                         setForm({ ...form, description: e.target.value })

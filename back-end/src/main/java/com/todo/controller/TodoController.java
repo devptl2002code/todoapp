@@ -52,8 +52,8 @@ public class TodoController {
     }
 
     @PostMapping("/add/info")
-    public String addTodos(@RequestParam String title,
-                           @RequestParam String desc){
+    public String addTodos(@RequestParam(value = "title") String title,
+                           @RequestParam(value = "description", required = false) String desc){
 
         Todo td = new Todo();
         td.setTodoid(NanoIdUtils.randomNanoId(8));
