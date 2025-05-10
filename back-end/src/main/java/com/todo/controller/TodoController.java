@@ -8,10 +8,11 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("todo/")
 public class TodoController {
@@ -32,6 +33,17 @@ public class TodoController {
 
         return todo;
 
+    }
+
+    @GetMapping("getall")
+    @ResponseBody
+    public List<Todo> getAllTodos (){
+        List<Todo> todoList = mongo.find(Query.query(Criteria.where("uid").is(1L)), Todo.class);
+        if (!todoList.isEmpty()){
+            return todoList;
+        }else{
+            return null;
+        }
     }
 
     @PostMapping("/add/info")
